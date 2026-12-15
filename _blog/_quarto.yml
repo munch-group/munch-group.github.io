@@ -1,0 +1,42 @@
+# Quarto source for the blog at https://munch-group.org/blog/
+#
+# Render with `pixi run blog` from the repository root. Quarto renders the
+# posts into _blog/_site/, then build_index.py (post-render) copies that to
+# ../blog/ (served by GitHub Pages at /blog/) and writes the post index
+# ../_data/blog_posts.json. The listing page itself is ../blog.md (Jekyll).
+# Commit blog/ and _data/blog_posts.json after rendering; never edit blog/ by
+# hand, as it is replaced on every render.
+
+project:
+  type: website
+  output-dir: _site
+  # Only posts are rendered; the post listing lives in ../blog.md.
+  render:
+    - "posts/*/index.qmd"
+    - "posts/*/index.md"
+    - "posts/*/index.ipynb"
+  post-render: build_index.py
+
+website:
+  title: "Munch Research Group"
+  description: "Blog of the Munch Research Group"
+  site-url: https://munch-group.org/blog/
+  open-graph: true
+  search: false
+  navbar:
+    title: false
+    left:
+      - text: "Munch Research Group"
+        href: "../"
+    right:
+      - text: "Blog"
+        href: "/"
+      - icon: github
+        href: https://github.com/munch-group
+
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    css: styles.css

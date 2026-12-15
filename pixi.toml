@@ -6,9 +6,13 @@ platforms = ["osx-arm64"]
 version = "0.1.0"
 
 [tasks]
+# Render the Quarto blog (_blog/) into blog/ and update _data/blog_posts.json
+blog = { cmd = "quarto render", cwd = "_blog" }
 
 [dependencies]
 ruby = ">=4.0.2,<5"
 c-compiler = ">=1.11.0,<2"
 make = ">=4.4.1,<5"
 cxx-compiler = ">=1.11.0,<2"
+quarto = ">=1.11.9,<2"
+python = ">=3.14.6,<3.15"

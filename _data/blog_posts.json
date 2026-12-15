@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Post With Code",
+    "date": "2026-12-15",
+    "author": "Harlow Malloc",
+    "categories": [
+      "news",
+      "code",
+      "analysis"
+    ],
+    "description": "This is a post with executable code.",
+    "image": "/blog/posts/post-with-code/image.jpg",
+    "url": "/blog/posts/post-with-code/"
+  },
+  {
+    "title": "Welcome To My Blog",
+    "date": "2026-12-12",
+    "author": "Tristan O’Malley",
+    "categories": [
+      "news"
+    ],
+    "description": "This is the first post in a Quarto blog. Welcome!",
+    "image": "/blog/posts/welcome/thumbnail.jpg",
+    "url": "/blog/posts/welcome/"
+  }
+]

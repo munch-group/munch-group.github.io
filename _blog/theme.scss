@@ -1,0 +1,70 @@
+/*-- scss:defaults --*/
+
+// Match the main site (assets/css/main.css, Phantom theme)
+$web-font-path: "https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,900";
+$font-family-sans-serif: "Source Sans Pro", Helvetica, sans-serif;
+$headings-font-family: "Source Sans Pro", Helvetica, sans-serif;
+$headings-font-weight: 700;
+
+$body-color: #333333;
+$body-bg: #ffffff;
+$primary: #2c5282;
+$link-color: #2c5282;
+$link-hover-color: #c0392b;
+$link-decoration: none;
+
+$navbar-bg: #ffffff;
+$navbar-fg: #333333;
+$navbar-hl: #c0392b;
+
+$code-color: #333333;
+
+/*-- scss:rules --*/
+
+body {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+// Dotted underline links, as on the main site
+main a {
+  border-bottom: dotted 1px rgba(44, 82, 130, 0.4);
+  transition: border-bottom-color 0.2s ease, color 0.2s ease;
+}
+
+main a:hover {
+  border-bottom-color: transparent;
+}
+
+// Navbar: plain white bar like the site header
+.navbar {
+  border-bottom: solid 1px #e5e5e5;
+  box-shadow: none;
+}
+
+.navbar .navbar-nav .nav-link {
+  font-weight: 600;
+}
+
+// Site title: uppercase and letter-spaced like the main site's header logo
+.navbar .navbar-nav:first-child .nav-link .menu-text {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// Title block
+#title-block-header .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.quarto-title .quarto-categories .quarto-category {
+  border-color: #c9c9c9;
+  color: #585858;
+}
+
+blockquote {
+  border-left: solid 4px #c9c9c9;
+  font-style: italic;
+}
