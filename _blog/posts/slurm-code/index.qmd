@@ -1,7 +1,7 @@
 ---
 title: "Remote VS Code on a SLURM compute node"
 author: "Kasper Munch"
-date: "2026-11-10"
+date: "2026-08-06"
 categories: [code]
 image: "image.jpg"
 ---
