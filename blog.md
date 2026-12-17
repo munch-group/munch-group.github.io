@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Posts from the group
+title: News and Posts
 menu: main
 permalink: /blog/
 ---
