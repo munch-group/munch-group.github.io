@@ -11,17 +11,6 @@
     "url": "/blog/posts/science-primate-issue/"
   },
   {
-    "title": "John Hawks writes about our recent work on human X chromosomes",
-    "date": "2023-03-11",
-    "author": "Kasper Munch",
-    "categories": [
-      "press"
-    ],
-    "description": "Could meiotic drive explain why Neandertal ancestry is so sparse on the X chromosome? New research provides a surprising insight into the out-of-Africa dispersal, which may change how we think about Neandertals and Denisovans.",
-    "image": null,
-    "url": "/blog/posts/john-hawks-x-chromosome/"
-  },
-  {
     "title": "An X file - the truth is out there",
     "date": "2023-02-28",
     "author": "Kasper Munch",
@@ -95,7 +84,7 @@
       "news"
     ],
     "description": "The group was awarded 2.5 million DDK from the Novo Nordisk Foundation. The sequencing of full genomes from thousands of humans allows us to revisit the gene-centric view of evolution popularized by Richard Dawkins in his 1976 book “The Selfish Gene”. The funded research will…",
-    "image": null,
+    "image": "/blog/posts/novo-nordisk-funding/thumbnail.png",
     "url": "/blog/posts/novo-nordisk-funding/"
   },
   {
