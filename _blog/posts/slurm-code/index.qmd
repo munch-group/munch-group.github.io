@@ -1,0 +1,13 @@
+---
+title: "Remote VS Code on a SLURM compute node"
+author: "Kasper Munch"
+date: "2026-11-10"
+categories: [code]
+image: "image.jpg"
+---
+
+{{< lipsum 1 >}}
+
+**slurm-code** is ...
+
+{{< lipsum 1 >}}

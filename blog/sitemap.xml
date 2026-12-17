@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://munch-group.org/blog/posts/welcome/index.html</loc>
-    <lastmod>2026-12-15T12:53:06.794Z</lastmod>
+    <loc>https://munch-group.org/blog/posts/walls/index.html</loc>
+    <lastmod>2026-12-17T08:44:30.729Z</lastmod>
   </url>
   <url>
-    <loc>https://munch-group.org/blog/posts/post-with-code/index.html</loc>
-    <lastmod>2026-12-15T12:53:06.795Z</lastmod>
+    <loc>https://munch-group.org/blog/posts/crossrepo/index.html</loc>
+    <lastmod>2026-12-17T08:43:09.454Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/slurm-code/index.html</loc>
+    <lastmod>2026-12-17T08:43:19.629Z</lastmod>
   </url>
 </urlset>

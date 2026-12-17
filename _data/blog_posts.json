@@ -1,26 +1,36 @@
 [
   {
-    "title": "Post With Code",
-    "date": "2026-12-15",
-    "author": "Harlow Malloc",
+    "title": "Working safely with Claude Code on a SLURM cluster",
+    "date": "2026-11-10",
+    "author": "Kasper Munch",
     "categories": [
-      "news",
+      "code"
+    ],
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis posuere ligula sit amet lacinia. Duis dignissim pellentesque magna, rhoncus congue sapien finibus mollis. Ut eu sem laoreet, vehicula ipsum in, convallis erat. Vestibulum magna sem, blandit pulvinar augue sit…",
+    "image": "/blog/posts/walls/image.jpg",
+    "url": "/blog/posts/walls/"
+  },
+  {
+    "title": "Remote VS Code on a SLURM compute node",
+    "date": "2026-11-10",
+    "author": "Kasper Munch",
+    "categories": [
+      "code"
+    ],
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis posuere ligula sit amet lacinia. Duis dignissim pellentesque magna, rhoncus congue sapien finibus mollis. Ut eu sem laoreet, vehicula ipsum in, convallis erat. Vestibulum magna sem, blandit pulvinar augue sit…",
+    "image": "/blog/posts/slurm-code/image.jpg",
+    "url": "/blog/posts/slurm-code/"
+  },
+  {
+    "title": "Easy git-tracked data sharing across projects",
+    "date": "2026-11-10",
+    "author": "Kasper Munch",
+    "categories": [
       "code",
       "analysis"
     ],
-    "description": "This is a post with executable code.",
-    "image": "/blog/posts/post-with-code/image.jpg",
-    "url": "/blog/posts/post-with-code/"
-  },
-  {
-    "title": "Welcome To My Blog",
-    "date": "2026-12-12",
-    "author": "Tristan O’Malley",
-    "categories": [
-      "news"
-    ],
-    "description": "This is the first post in a Quarto blog. Welcome!",
-    "image": "/blog/posts/welcome/thumbnail.jpg",
-    "url": "/blog/posts/welcome/"
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis posuere ligula sit amet lacinia. Duis dignissim pellentesque magna, rhoncus congue sapien finibus mollis. Ut eu sem laoreet, vehicula ipsum in, convallis erat. Vestibulum magna sem, blandit pulvinar augue sit…",
+    "image": "/blog/posts/crossrepo/image.jpg",
+    "url": "/blog/posts/crossrepo/"
   }
 ]

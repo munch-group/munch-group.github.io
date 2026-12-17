@@ -1,0 +1,13 @@
+---
+title: "Easy git-tracked data sharing across projects"
+author: "Kasper Munch"
+date: "2026-11-10"
+categories: [code, analysis]
+image: "image.jpg"
+---
+
+{{< lipsum 1 >}}
+
+**crossrepo** is ...
+
+{{< lipsum 1 >}}

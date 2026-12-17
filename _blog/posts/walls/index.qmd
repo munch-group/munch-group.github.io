@@ -1,0 +1,18 @@
+---
+title: "Working safely with Claude Code on a SLURM cluster"
+author: "Kasper Munch"
+date: "2026-11-10"
+categories: [code]
+image: "image.jpg"
+---
+
+{{< lipsum 1 >}}
+
+**walls** is ...
+
+```bash
+srun --pty walls -- claude
+
+```
+
+{{< lipsum 1 >}}
