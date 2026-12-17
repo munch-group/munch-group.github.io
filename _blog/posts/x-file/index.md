@@ -3,6 +3,8 @@ title: "An X file - the truth is out there"
 author: "Kasper Munch"
 date: "2023-02-28"
 categories: [popular science]
+image: "https://images.teepublic.com/derived/production/designs/10000137_0/1589123106/i_m:pid_477,c_112_76_1108x1108,bc_000000,ar_1x1,o_portrait,pm_4,s_630,q_90.jpg"
+thumbnail-focus: "50% 0%" 
 ---
 
 Tracing my ancestry into the past spreads my genes thinly across ancestors as these double generation by generation. Each gene thus travels a separate line of ancestors that serve as vessels carrying it through the ages. The only genes I *can* have are ones that successfully made it from one generation to the next. That is all there is to natural selection. It works on genes, not organisms. Organisms are just vessels, and their fitness only comes into the picture because a gene's contribution to better organism fitness helps the gene get passed to more new vessels in the next generation. If a gene could somehow pass to more new vessels while *reducing* organism fitness and fertility, it would not break the logic of natural selection. Strange as it may seem, this actually happens.
