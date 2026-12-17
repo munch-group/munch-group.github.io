@@ -6,6 +6,6 @@ categories: [news]
 image: "thumbnail.jpg"
 ---
 
-![](science_primateissue.png){.float-end .ms-4 .mb-3 width="70"}
+![](science_primateissue.jpg){.float-end .ms-4 .mb-3 style="max-width: 30%;"}
 
 Detailed account of baboon interspecies relationship with Ph.D. student Erik Fogh as shared first author.
