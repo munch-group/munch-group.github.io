@@ -1,5 +1,5 @@
 ---
-title: "Spotlight"
+title: "Our Research in the Spotlight"
 author: "Kasper Munch"
 date: "2020-02-07"
 categories: [news]
