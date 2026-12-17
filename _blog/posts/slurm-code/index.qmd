@@ -4,6 +4,7 @@ author: "Kasper Munch"
 date: "2026-08-06"
 categories: [code]
 image: "image.jpg"
+draft: true
 ---
 
 {{< lipsum 1 >}}

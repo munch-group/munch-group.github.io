@@ -1,15 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://munch-group.org/blog/posts/walls/index.html</loc>
-    <lastmod>2026-12-17T08:51:07.405Z</lastmod>
+    <loc>https://munch-group.org/blog/posts/x-file/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.080Z</lastmod>
   </url>
   <url>
-    <loc>https://munch-group.org/blog/posts/crossrepo/index.html</loc>
-    <lastmod>2026-12-17T08:43:09.454Z</lastmod>
+    <loc>https://munch-group.org/blog/posts/sap-docker/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.081Z</lastmod>
   </url>
   <url>
-    <loc>https://munch-group.org/blog/posts/slurm-code/index.html</loc>
-    <lastmod>2026-12-17T08:50:57.686Z</lastmod>
+    <loc>https://munch-group.org/blog/posts/phase-type-graphs/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/new-scientist-x-chromosome/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/megafauna-extinctions/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.093Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/homininae-mutation-selection/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.082Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/great-ape-diversity/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.085Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/genetics-spotlight/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.082Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/bonobo-genome/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.085Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/elephant-mesh-of-life/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.083Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/gorilla-genome/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.086Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/great-ape-dfe/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.082Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/great-ape-sweeps/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.084Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/john-hawks-x-chromosome/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/llama-alpaca-domestication/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.081Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/novo-nordisk-funding/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.082Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/primate-ancestral-sweeps/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.084Z</lastmod>
+  </url>
+  <url>
+    <loc>https://munch-group.org/blog/posts/science-primate-issue/index.html</loc>
+    <lastmod>2026-12-17T08:58:42.079Z</lastmod>
   </url>
 </urlset>

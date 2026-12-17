@@ -1,7 +1,6 @@
 ---
 layout: page
-title: Blog
-subtitle: Posts from the group
+title: Posts from the group
 menu: main
 permalink: /blog/
 ---
