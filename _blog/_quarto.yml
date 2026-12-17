@@ -6,6 +6,10 @@
 # ../_data/blog_posts.json. The listing page itself is ../blog.md (Jekyll).
 # Commit blog/ and _data/blog_posts.json after rendering; never edit blog/ by
 # hand, as it is replaced on every render.
+#
+# Listing thumbnails are cropped from each post's `image:` (a file or an
+# http(s) URL) at render time. Optional post front matter, explained in
+# build_index.py:  thumbnail-focus: "50% 0%"   thumbnail-zoom: 1.5
 
 project:
   type: website

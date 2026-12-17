@@ -19,14 +19,37 @@ Draft posts (`draft: true`, which Quarto renders as an empty page) are left
 out. The redirect page Quarto writes to index.html when a site has no index
 page is not published, so that the Jekyll listing page (blog.md, permalink
 /blog/) is what is served at /blog/.
+
+3. Makes each post's listing thumbnail: a 3:2 JPEG, at most 640 px wide,
+   cropped from the post's image and written next to the published post as
+   listing-thumb.jpg. The listing and the post's link preview (og:image) both
+   use it. The image may be a file of the post or an http(s) URL; downloaded
+   images are cached in _blog/.thumb-cache/. Two optional front-matter fields
+   control the crop:
+
+     thumbnail-focus: "50% 0%"   the point kept in the middle of the crop, as
+                                 "x% y%" from the top left, or keywords (top,
+                                 bottom, left, right, center, e.g. "top left").
+                                 The crop is kept inside the image, so "50% 0%"
+                                 takes the top of the image. Default: center.
+     thumbnail-zoom: 1.5         1 is the largest 3:2 crop that fits in the
+                                 image; 2 shows half its width. Default: 1.
+
+   If a thumbnail cannot be made, the listing falls back to the image itself.
 """
 
+import hashlib
 import json
 import posixpath
+import re
 import shutil
+import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urljoin, urlparse
+
+import yaml
+from PIL import Image, ImageOps
 
 HERE = Path(__file__).resolve().parent
 SITE_ROOT = HERE.parent
@@ -37,6 +60,12 @@ DATA_FILE = SITE_ROOT / "_data" / "blog_posts.json"
 EXCERPT_CHARS = 280
 
 SOURCE_NAMES = ("index.qmd", "index.md", "index.ipynb")
+
+# Listing thumbnails. The name must not start with "_": Jekyll skips such files.
+THUMB_NAME = "listing-thumb.jpg"
+THUMB_RATIO = 3 / 2                      # width / height
+THUMB_MAX_WIDTH = 640
+THUMB_CACHE = HERE / ".thumb-cache"      # downloaded remote images
 
 
 class PostParser(HTMLParser):
@@ -171,6 +200,173 @@ def read_post(html_file):
     }
 
 
+# -- listing thumbnails -----------------------------------------------------
+
+def warn(post_name, message):
+    print(f"build_index.py: {post_name}: {message}")
+
+
+def front_matter(src_dir):
+    """The YAML front matter of a post's source file, as a dict."""
+    for name in SOURCE_NAMES:
+        path = src_dir / name
+        if not path.exists():
+            continue
+        if name.endswith(".ipynb"):   # front matter is the first, raw, cell
+            cells = json.loads(path.read_text(encoding="utf-8")).get("cells")
+            if not cells or cells[0].get("cell_type") != "raw":
+                return {}
+            source = cells[0].get("source", "")
+            text = "".join(source) if isinstance(source, list) else source
+        else:
+            text = path.read_text(encoding="utf-8")
+        m = re.match(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(\r?\n|\Z)", text, re.S)
+        if not m:
+            return {}
+        data = yaml.safe_load(m.group(1))
+        return data if isinstance(data, dict) else {}
+    return {}
+
+
+def parse_focus(value):
+    """`thumbnail-focus` as fractions (fx, fy) of the image width and height."""
+    if value is None:
+        return 0.5, 0.5
+    tokens = str(value).lower().split()
+    if not 1 <= len(tokens) <= 2:
+        raise ValueError
+    if all(t.endswith("%") for t in tokens):
+        values = [float(t[:-1]) / 100 for t in tokens]
+        fx, fy = values if len(values) == 2 else (values[0], 0.5)
+    else:
+        fx = fy = 0.5
+        for t in tokens:
+            if t in ("left", "right"):
+                fx = 0.0 if t == "left" else 1.0
+            elif t in ("top", "bottom"):
+                fy = 0.0 if t == "top" else 1.0
+            elif t != "center":
+                raise ValueError
+    if not (0 <= fx <= 1 and 0 <= fy <= 1):
+        raise ValueError
+    return fx, fy
+
+
+def parse_zoom(value):
+    """`thumbnail-zoom` as a number >= 1."""
+    if value is None:
+        return 1.0
+    zoom = float(value)
+    if not zoom >= 1:
+        raise ValueError
+    return zoom
+
+
+def crop_box(width, height, fx, fy, zoom):
+    """The 3:2 box to crop: centred on the focus point, kept inside the image."""
+    crop_w = min(width, height * THUMB_RATIO) / zoom
+    crop_h = crop_w / THUMB_RATIO
+    left = min(max(fx * width - crop_w / 2, 0), width - crop_w)
+    top = min(max(fy * height - crop_h / 2, 0), height - crop_h)
+    return (round(left), round(top), round(left + crop_w), round(top + crop_h))
+
+
+def fetch(url):
+    """Path of a local copy of a remote image, downloading it once."""
+    THUMB_CACHE.mkdir(exist_ok=True)
+    path = THUMB_CACHE / hashlib.sha256(url.encode("utf-8")).hexdigest()[:32]
+    if not path.exists():
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "blog-thumbnail-builder"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read()
+        partial = path.with_suffix(".part")
+        partial.write_bytes(data)
+        partial.replace(path)
+    return path
+
+
+def source_image(image):
+    """Local file for a listing image URL (site-root path or http(s) URL)."""
+    if image.startswith(URL_PREFIX):
+        path = PUBLISH_DIR / unquote(image[len(URL_PREFIX):])
+        if not path.is_file():
+            raise FileNotFoundError(f"{path} not found")
+        return path
+    if urlparse(image).scheme in ("http", "https"):
+        return fetch(image)
+    raise ValueError(f"cannot locate image {image!r}")
+
+
+def make_thumbnail(src, dest, fx, fy, zoom):
+    """Write the cropped JPEG thumbnail; return its (width, height)."""
+    with Image.open(src) as opened:
+        im = ImageOps.exif_transpose(opened)
+        if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+            rgba = im.convert("RGBA")             # flatten onto white
+            im = Image.new("RGB", rgba.size, "white")
+            im.paste(rgba, mask=rgba.getchannel("A"))
+        else:
+            im = im.convert("RGB")
+        im = im.crop(crop_box(im.width, im.height, fx, fy, zoom))
+        if im.width > THUMB_MAX_WIDTH:
+            im = im.resize((THUMB_MAX_WIDTH, round(THUMB_MAX_WIDTH / THUMB_RATIO)),
+                           Image.Resampling.LANCZOS)
+        im.save(dest, "JPEG", quality=85, optimize=True, progressive=True)
+        return im.size
+
+
+def site_url():
+    config = yaml.safe_load((HERE / "_quarto.yml").read_text(encoding="utf-8"))
+    return (config.get("website") or {}).get("site-url", "")
+
+
+def set_preview_image(html_file, image_url, size):
+    """Point the post's link-preview meta tags at the thumbnail."""
+    values = {"og:image": image_url, "twitter:image": image_url,
+              "og:image:width": str(size[0]), "og:image:height": str(size[1]),
+              "twitter:image-width": str(size[0]),
+              "twitter:image-height": str(size[1])}
+    html = html_file.read_text(encoding="utf-8")
+    for key, value in values.items():
+        html = re.sub(
+            r'(<meta (?:property|name)="' + re.escape(key) + r'" content=")[^"]*(")',
+            lambda m: m.group(1) + value + m.group(2), html)
+    html_file.write_text(html, encoding="utf-8")
+
+
+def add_thumbnail(post, src_dir, html_file, base_url):
+    """Make the post's listing thumbnail and point post["image"] at it."""
+    if not post["image"]:
+        return
+    name = src_dir.name
+    try:
+        meta = front_matter(src_dir)
+    except (OSError, ValueError, yaml.YAMLError) as e:
+        warn(name, f"could not read front matter ({e}); using defaults")
+        meta = {}
+    try:
+        fx, fy = parse_focus(meta.get("thumbnail-focus"))
+    except ValueError:
+        warn(name, f"bad thumbnail-focus {meta.get('thumbnail-focus')!r}; "
+                   "using center")
+        fx, fy = 0.5, 0.5
+    try:
+        zoom = parse_zoom(meta.get("thumbnail-zoom"))
+    except (TypeError, ValueError):
+        warn(name, f"bad thumbnail-zoom {meta.get('thumbnail-zoom')!r} "
+                   "(must be a number >= 1); using 1")
+        zoom = 1.0
+    try:
+        size = make_thumbnail(source_image(post["image"]),
+                              html_file.parent / THUMB_NAME, fx, fy, zoom)
+    except Exception as e:   # never fail the render over a thumbnail
+        warn(name, f"no thumbnail made ({e}); listing uses the image as is")
+        return
+    post["image"] = post["url"] + THUMB_NAME
+    set_preview_image(html_file, urljoin(base_url, post["image"]), size)
+
+
 def is_redirect(path):
     return (path.name == "index.html" and path.parent == QUARTO_OUT
             and 'http-equiv="refresh"' in path.read_text(encoding="utf-8"))
@@ -195,6 +391,7 @@ def publish():
 def main():
     publish()
 
+    base_url = site_url()
     posts = []
     for src_dir in sorted((HERE / "posts").iterdir()):
         if not src_dir.is_dir() or src_dir.name.startswith(("_", ".")):
@@ -207,6 +404,7 @@ def main():
             continue
         post = read_post(html_file)
         if post is not None:
+            add_thumbnail(post, src_dir, html_file, base_url)
             posts.append(post)
 
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)

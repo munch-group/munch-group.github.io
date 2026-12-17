@@ -7,7 +7,7 @@
       "news"
     ],
     "description": "Detailed account of baboon interspecies relationship with Ph.D. student Erik Fogh as shared first author.",
-    "image": "/blog/posts/science-primate-issue/thumbnail.jpg",
+    "image": "/blog/posts/science-primate-issue/listing-thumb.jpg",
     "url": "/blog/posts/science-primate-issue/"
   },
   {
@@ -40,7 +40,7 @@
       "popular science"
     ],
     "description": "Imagine standing on the bank of a stream, trying to spot a sequence of stepping stones that will take you to the other side without getting your feet wet. In your imagination, you draw lines between stepping stones close enough to jump between. The connected stones create a…",
-    "image": "/blog/posts/phase-type-graphs/thumbnail.jpg",
+    "image": "/blog/posts/phase-type-graphs/listing-thumb.jpg",
     "url": "/blog/posts/phase-type-graphs/"
   },
   {
@@ -84,7 +84,7 @@
       "news"
     ],
     "description": "The group was awarded 2.5 million DDK from the Novo Nordisk Foundation. The sequencing of full genomes from thousands of humans allows us to revisit the gene-centric view of evolution popularized by Richard Dawkins in his 1976 book “The Selfish Gene”. The funded research will…",
-    "image": "/blog/posts/novo-nordisk-funding/thumbnail.png",
+    "image": "/blog/posts/novo-nordisk-funding/listing-thumb.jpg",
     "url": "/blog/posts/novo-nordisk-funding/"
   },
   {
@@ -117,7 +117,7 @@
       "popular science"
     ],
     "description": "The evolution and diversification of life are nicely depicted by a tree – with the original first living organism at the root and the main branches splitting into still smaller branches and twigs that eventually lead to the living species at the leaves. But what about all the…",
-    "image": "/blog/posts/elephant-mesh-of-life/thumbnail.jpg",
+    "image": "/blog/posts/elephant-mesh-of-life/listing-thumb.jpg",
     "url": "/blog/posts/elephant-mesh-of-life/"
   },
   {
@@ -128,7 +128,7 @@
       "popular science"
     ],
     "description": "We know intuitively that individuals from small isolated populations are often more related with each than individuals in large populations are. Whereas closely related individuals have a shared relative in the recent past, distantly related individuals will have to look back…",
-    "image": "/blog/posts/great-ape-sweeps/thumbnail.jpg",
+    "image": "/blog/posts/great-ape-sweeps/listing-thumb.jpg",
     "url": "/blog/posts/great-ape-sweeps/"
   },
   {
@@ -150,7 +150,7 @@
       "popular science"
     ],
     "description": "The genomes of the great apes have been sequenced with the Gorilla and Bonobo genomes completing the picture last year. This gave us valuable new information about the patterns of genetic differences between humans and the other great apes and a detailed picture of the ancestral…",
-    "image": "/blog/posts/great-ape-diversity/thumbnail.jpg",
+    "image": "/blog/posts/great-ape-diversity/listing-thumb.jpg",
     "url": "/blog/posts/great-ape-diversity/"
   },
   {
@@ -161,7 +161,7 @@
       "popular science"
     ],
     "description": "Most people think that the chimpanzee alone is our closest relative, but in fact there is a second ape, the bonobo, that we are just as related to. Humans split from the other apes 5-6 million years ago, and only 1-2 million years ago, the ancestors of bonobos and chimpanzees…",
-    "image": "/blog/posts/bonobo-genome/thumbnail.jpg",
+    "image": "/blog/posts/bonobo-genome/listing-thumb.jpg",
     "url": "/blog/posts/bonobo-genome/"
   },
   {
@@ -172,7 +172,7 @@
       "popular science"
     ],
     "description": "The chimpanzee is our closest cousin in the tree of life. Humans and chimpanzees split into separate species about 5-6 million years ago. The gorilla is more remotely related to both humans and chimpanzees, separating about 8 million years ago. Today, the Gorilla genome is…",
-    "image": "/blog/posts/gorilla-genome/thumbnail.jpg",
+    "image": "/blog/posts/gorilla-genome/listing-thumb.jpg",
     "url": "/blog/posts/gorilla-genome/"
   },
   {
@@ -183,7 +183,7 @@
       "popular science"
     ],
     "description": "Was it humans or climate change that caused the extinctions of the iconic Ice Age mammals (megafauna) such as the woolly rhinoceros and woolly mammoth? For decades, scientists have debated the reasons behind these enigmatic Ice Age mass extinctions, which caused the loss of a…",
-    "image": "/blog/posts/megafauna-extinctions/thumbnail.jpg",
+    "image": "/blog/posts/megafauna-extinctions/listing-thumb.jpg",
     "url": "/blog/posts/megafauna-extinctions/"
   }
 ]
