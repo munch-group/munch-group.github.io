@@ -3,7 +3,7 @@ title: "Bonobo genome shows that bonobos and chimpanzees resemble us in separate
 author: "Kasper Munch"
 date: "2012-06-13"
 categories: [popular science]
-image: "ulindi.png"
+image: "thumbnail.jpg"
 ---
 
 ![](ulindi.png){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

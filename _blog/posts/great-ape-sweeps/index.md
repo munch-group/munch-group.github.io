@@ -3,7 +3,7 @@ title: "Waiting for good mutations"
 author: "Kasper Munch"
 date: "2017-01-30"
 categories: [popular science]
-image: "mutation.jpg"
+image: "thumbnail.jpg"
 ---
 
 ![](mutation.jpg){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

@@ -3,7 +3,7 @@ title: "Elephants and the mesh of life"
 author: "Kasper Munch"
 date: "2018-02-26"
 categories: [popular science]
-image: "straight_tusked.png"
+image: "thumbnail.jpg"
 ---
 
 ![](straight_tusked.png){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

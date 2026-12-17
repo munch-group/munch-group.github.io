@@ -3,7 +3,7 @@ title: "Great ape genetic diversity mapped"
 author: "Kasper Munch"
 date: "2013-07-25"
 categories: [popular science]
-image: "grafic-bickerstaff-i-clee-ps-drass-j-gadsby-e-idoaga-a-sudmant-p.jpg"
+image: "thumbnail.jpg"
 ---
 
 ![](grafic-bickerstaff-i-clee-ps-drass-j-gadsby-e-idoaga-a-sudmant-p.jpg){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

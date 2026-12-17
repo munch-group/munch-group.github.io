@@ -3,7 +3,7 @@ title: "Gorilla genome reveals our ancestry as genetic patchwork"
 author: "Kasper Munch"
 date: "2012-03-07"
 categories: [popular science]
-image: "kamilah.jpg"
+image: "thumbnail.jpg"
 ---
 
 ![](kamilah.jpg){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

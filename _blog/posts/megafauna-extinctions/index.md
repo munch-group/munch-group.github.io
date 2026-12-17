@@ -3,7 +3,7 @@ title: "No magic bullet explains Ice Age megafauna extinctions"
 author: "Kasper Munch"
 date: "2009-12-29"
 categories: [popular science]
-image: "mammoth.png"
+image: "thumbnail.jpg"
 ---
 
 ![](mammoth.png){.float-end .ms-4 .mb-3 style="max-width: 40%;"}

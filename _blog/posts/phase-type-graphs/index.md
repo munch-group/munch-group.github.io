@@ -3,7 +3,7 @@ title: "What are you waiting for?"
 author: "Kasper Munch"
 date: "2022-11-01"
 categories: [popular science]
-image: "stream.jpg"
+image: "thumbnail.jpg"
 ---
 
 ![](stream.jpg){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
