@@ -1,5 +1,28 @@
 [
   {
+    "title": "Working safely with Claude Code on a SLURM cluster",
+    "date": "2026-12-10",
+    "author": "Kasper Munch",
+    "categories": [
+      "code"
+    ],
+    "description": "I made the walls tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current…",
+    "image": "/blog/posts/walls/listing-thumb.jpg",
+    "url": "/blog/posts/walls/"
+  },
+  {
+    "title": "Easy git-tracked data sharing across projects",
+    "date": "2026-11-10",
+    "author": "Kasper Munch",
+    "categories": [
+      "code",
+      "analysis"
+    ],
+    "description": "crossrepo lets one project read result files produced by another, without submodules, without cloning, and without downloading anything by hand. A repository publishes by committing a crossrepo.yml in the results/ directory at its root, naming the files it wants others to see…",
+    "image": "/blog/posts/crossrepo/listing-thumb.jpg",
+    "url": "/blog/posts/crossrepo/"
+  },
+  {
     "title": "The Science special issue with two papers from the group",
     "date": "2023-06-02",
     "author": "Kasper Munch",

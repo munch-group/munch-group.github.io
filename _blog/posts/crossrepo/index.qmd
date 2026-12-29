@@ -3,12 +3,7 @@ title: "Easy git-tracked data sharing across projects"
 author: "Kasper Munch"
 date: "2026-11-10"
 categories: [code, analysis]
-image: "image.jpg"
-draft: true
+image: "crossrepo.png"
 ---
 
-{{< lipsum 1 >}}
-
-**crossrepo** is ...
-
-{{< lipsum 1 >}}
+**crossrepo** lets one project read result files produced by another, without submodules, without cloning, and without downloading anything by hand. A repository publishes by committing a `crossrepo.yml` in the `results/` directory at its root, naming the files it wants others to see and saying what each one holds. Everything else in `results/` stays private to that project. Repositories are read wherever they are: clones on this machine, clones on a server reached over ssh, and repositories on GitHub read over the API without being cloned at all.
