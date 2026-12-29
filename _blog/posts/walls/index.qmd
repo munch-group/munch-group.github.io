@@ -3,17 +3,8 @@ title: "Working safely with Claude Code on a SLURM cluster"
 author: "Kasper Munch"
 date: "2026-12-10"
 categories: [code]
-image: "image.jpg"
+image: "walls.png"
 draft: true
 ---
 
-{{< lipsum 1 >}}
-
-**walls** is ...
-
-```bash
-srun --pty walls -- claude
-
-```
-
-{{< lipsum 1 >}}
+I made the **walls** tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current folder is writable, and it runs relays to allow read-only access to GitHub repos and to limit network access in general. Walls makes an effort to be as transparent as possible: The folder you started in has the same permissions as it has on the host, the folders in your PATH are mounted read-only unless they mask paths in the container, and nested, empty, read-only folders reconstruct the folder structure, so that pwd returns the right path inside the container. Walls offers detailed configuration but ships with safe defaults for use by non-experts. Once installed, the one-time setup sets up your claude command to always run claude safely.
