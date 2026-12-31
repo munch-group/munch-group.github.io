@@ -3,10 +3,10 @@ title: "Our technical infrastructure"
 author: "Kasper Munch"
 date: "2027-01-02"
 categories: [code, analysis]
-image: "crossrepo.png"
+image: "munch-group-logo.png"
 ---
 
-![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 30%;"}
 
 - Reproducible research in a cluster using claude code.
 - Reduce/automate work on boiler-plate code/setup.
@@ -14,10 +14,12 @@ image: "crossrepo.png"
 - Make the right way to do it the easiest way.
 
 
-## munch-group github organization
+### munch-group github organization
+
+- automatic github pages with quarto and github actions
 
 
-## `munch-group-library` repository template
+### `munch-group-library` repository template
 
 A Copier template for munch-group Python libraries: packages that others install with pixi, conda or pip. (For an analysis project, use munch-group-project; for a gwf workflow that projects reuse, munch-group-tool.) A new library gets:
 
@@ -30,7 +32,7 @@ A Copier template for munch-group Python libraries: packages that others install
 - a weekly workflow that opens a pull request when the template has a new release.
 - The project files are in project/; copier.yml holds the questions. Everything else in this repository is about the template itself.
 
-## `munch-group-project` repository template
+### `munch-group-project` repository template
 
 A Copier template for munch-group analysis projects: the repository a student or postdoc works in. A new project gets:
 
@@ -40,7 +42,7 @@ A Copier template for munch-group analysis projects: the repository a student or
 - the pixi tasks shared by all munch-group templates (test, lint, format, docs, notebooks, commit, release-check, release) and the same release procedure;
 - CI that checks that the workflow is defined, and a weekly workflow that opens a pull request when the template has a new release.
   
-## `munch-group-tool` repository template
+### `munch-group-tool` repository template
 
 A Copier template for munch-group gwf analysis modules: repositories that each wrap one analysis as part of a gwf workflow, and that projects combine by adding them as git submodules. A new module gets:
 
@@ -53,4 +55,4 @@ A Copier template for munch-group gwf analysis modules: repositories that each w
 - a weekly workflow that opens a pull request when the template has a new release.
 
 
-## `munch-group-setup` Claude skill
+### `munch-group-setup` Claude skill

@@ -67,10 +67,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="Our technical infrastructure – Munch Research Group">
 <meta property="og:description" content="Blog of the Munch Research Group">
-<meta property="og:image" content="https://munch-group.org/blog/posts/munch-group-setup/crossrepo.png">
+<meta property="og:image" content="https://munch-group.org/blog/posts/munch-group-setup/munch-group-logo.png">
 <meta property="og:site_name" content="Munch Research Group">
-<meta property="og:image:height" content="1400">
-<meta property="og:image:width" content="2100">
+<meta property="og:image:height" content="200">
+<meta property="og:image:width" content="200">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -149,18 +149,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><img src="crossrepo.png" class="float-end ms-4 mb-3 img-fluid" style="max-width: 40%;"></p>
+<p><img src="munch-group-logo.png" class="float-end ms-4 mb-3 img-fluid" style="max-width: 30%;"></p>
 <ul>
 <li>Reproducible research in a cluster using claude code.</li>
 <li>Reduce/automate work on boiler-plate code/setup.</li>
 <li><code>walls</code> tool for working safely with Claude Code on the cluster (<a href="../walls/index.html">separate post</a>).</li>
 <li>Make the right way to do it the easiest way.</li>
 </ul>
-<section id="munch-group-github-organization" class="level2">
-<h2 class="anchored" data-anchor-id="munch-group-github-organization">munch-group github organization</h2>
+<section id="munch-group-github-organization" class="level3">
+<h3 class="anchored" data-anchor-id="munch-group-github-organization">munch-group github organization</h3>
+<ul>
+<li>automatic github pages with quarto and github actions</li>
+</ul>
 </section>
-<section id="munch-group-library-repository-template" class="level2">
-<h2 class="anchored" data-anchor-id="munch-group-library-repository-template"><code>munch-group-library</code> repository template</h2>
+<section id="munch-group-library-repository-template" class="level3">
+<h3 class="anchored" data-anchor-id="munch-group-library-repository-template"><code>munch-group-library</code> repository template</h3>
 <p>A Copier template for munch-group Python libraries: packages that others install with pixi, conda or pip. (For an analysis project, use munch-group-project; for a gwf workflow that projects reuse, munch-group-tool.) A new library gets:</p>
 <ul>
 <li>packaging with pixi, setuptools and src/ layout, MIT licence;</li>
@@ -173,8 +176,8 @@ ul.task-list li input[type="checkbox"] {
 <li>The project files are in project/; copier.yml holds the questions. Everything else in this repository is about the template itself.</li>
 </ul>
 </section>
-<section id="munch-group-project-repository-template" class="level2">
-<h2 class="anchored" data-anchor-id="munch-group-project-repository-template"><code>munch-group-project</code> repository template</h2>
+<section id="munch-group-project-repository-template" class="level3">
+<h3 class="anchored" data-anchor-id="munch-group-project-repository-template"><code>munch-group-project</code> repository template</h3>
 <p>A Copier template for munch-group analysis projects: the repository a student or postdoc works in. A new project gets:</p>
 <ul>
 <li>a gwf workflow made of analysis modules (analyses.yml; the modules are repositories made from munch-group-tool, added as git submodules at released versions with pixi run add-module NAME);</li>
@@ -184,8 +187,8 @@ ul.task-list li input[type="checkbox"] {
 <li>CI that checks that the workflow is defined, and a weekly workflow that opens a pull request when the template has a new release.</li>
 </ul>
 </section>
-<section id="munch-group-tool-repository-template" class="level2">
-<h2 class="anchored" data-anchor-id="munch-group-tool-repository-template"><code>munch-group-tool</code> repository template</h2>
+<section id="munch-group-tool-repository-template" class="level3">
+<h3 class="anchored" data-anchor-id="munch-group-tool-repository-template"><code>munch-group-tool</code> repository template</h3>
 <p>A Copier template for munch-group gwf analysis modules: repositories that each wrap one analysis as part of a gwf workflow, and that projects combine by adding them as git submodules. A new module gets:</p>
 <ul>
 <li>a generic interface: the module’s configuration is a section of an analyses.yml, checked against a schema, and build() adds its targets to any gwf workflow. The same workflow.py runs one module standalone or many modules in a parent project, with references between their outputs (“<span class="citation" data-cites="module:step/analysis:output">@module:step/analysis:output</span>”);</li>
@@ -197,8 +200,8 @@ ul.task-list li input[type="checkbox"] {
 <li>a weekly workflow that opens a pull request when the template has a new release.</li>
 </ul>
 </section>
-<section id="munch-group-setup-claude-skill" class="level2">
-<h2 class="anchored" data-anchor-id="munch-group-setup-claude-skill"><code>munch-group-setup</code> Claude skill</h2>
+<section id="munch-group-setup-claude-skill" class="level3">
+<h3 class="anchored" data-anchor-id="munch-group-setup-claude-skill"><code>munch-group-setup</code> Claude skill</h3>
 
 
 </section>
