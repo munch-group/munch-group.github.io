@@ -7,3 +7,6 @@ image: "thumbnail.jpg"
 draft: true
 ---
 
+![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+
+{{< lipsum 1 >}}

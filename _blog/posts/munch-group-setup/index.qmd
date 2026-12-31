@@ -1,22 +1,18 @@
 ---
 title: "Our technical infrastructure"
 author: "Kasper Munch"
-date: "2026-11-10"
+date: "2027-01-02"
 categories: [code, analysis]
 image: "crossrepo.png"
 draft: true
 ---
 
+![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+
 - Reproducible research in a cluster using claude code.
 - Reduce/automate work on boiler-plate code/setup.
-- `walls` tool for working safely with Claude Code on the cluster ([separate post](blog/posts/walls/index.html)).
+- `walls` tool for working safely with Claude Code on the cluster ([separate post](../walls/index.html)).
 - Make the right way to do it the easiest way.
-
-- [separate post](../walls/index.html)
-- [separate post](../walls)
-- [separate post](posts/walls/index.html)
-- [separate post](blog/posts/walls/index.html)
-- [separate post](/blog/posts/walls/index.html)
 
 
 ## munch-group github organization
