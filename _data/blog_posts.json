@@ -1,17 +1,18 @@
 [
   {
-    "title": "Working safely with Claude Code on a SLURM cluster",
+    "title": "Walls: Working safely with Claude Code on a SLURM cluster",
     "date": "2026-12-10",
     "author": "Kasper Munch",
     "categories": [
       "code"
     ],
     "description": "I made the walls tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current…",
+    "more": true,
     "image": "/blog/posts/walls/listing-thumb.jpg",
     "url": "/blog/posts/walls/"
   },
   {
-    "title": "Easy git-tracked data sharing across projects",
+    "title": "Crossrepo: Easy git-tracked data sharing across projects",
     "date": "2026-11-10",
     "author": "Kasper Munch",
     "categories": [
@@ -19,6 +20,7 @@
       "analysis"
     ],
     "description": "crossrepo lets one project read result files produced by another, without submodules, without cloning, and without downloading anything by hand. A repository publishes by committing a crossrepo.yml in the results/ directory at its root, naming the files it wants others to see…",
+    "more": true,
     "image": "/blog/posts/crossrepo/listing-thumb.jpg",
     "url": "/blog/posts/crossrepo/"
   },
@@ -30,6 +32,7 @@
       "news"
     ],
     "description": "Detailed account of baboon interspecies relationship with Ph.D. student Erik Fogh as shared first author.",
+    "more": false,
     "image": "/blog/posts/science-primate-issue/listing-thumb.jpg",
     "url": "/blog/posts/science-primate-issue/"
   },
@@ -41,6 +44,7 @@
       "popular science"
     ],
     "description": "Tracing my ancestry into the past spreads my genes thinly across ancestors as these double generation by generation. Each gene thus travels a separate line of ancestors that serve as vessels carrying it through the ages. The only genes I can have are ones that successfully made…",
+    "more": true,
     "image": "/blog/posts/x-file/listing-thumb.jpg",
     "url": "/blog/posts/x-file/"
   },
@@ -52,6 +56,7 @@
       "press"
     ],
     "description": "New Scientist writes about the strong selection we find on the X chromosome of non-Africans. The title is pushling it though.",
+    "more": false,
     "image": "/blog/posts/new-scientist-x-chromosome/listing-thumb.jpg",
     "url": "/blog/posts/new-scientist-x-chromosome/"
   },
@@ -63,17 +68,19 @@
       "popular science"
     ],
     "description": "Imagine standing on the bank of a stream, trying to spot a sequence of stepping stones that will take you to the other side without getting your feet wet. In your imagination, you draw lines between stepping stones close enough to jump between. The connected stones create a…",
+    "more": true,
     "image": "/blog/posts/phase-type-graphs/listing-thumb.jpg",
     "url": "/blog/posts/phase-type-graphs/"
   },
   {
-    "title": "SAP lives forever",
+    "title": "SAP lives forever - as Docker image",
     "date": "2021-10-03",
     "author": "Kasper Munch",
     "categories": [
       "news"
     ],
     "description": "The assignment of DNA from organic material to species or taxonomic groups is integral to a number of scientific disciplines. Metagenomics is an approach particularly suitable for viruses and bacterial species, which have a relatively small genome. The approach can be used to…",
+    "more": true,
     "image": "/blog/posts/sap-docker/listing-thumb.jpg",
     "url": "/blog/posts/sap-docker/"
   },
@@ -85,6 +92,7 @@
       "news"
     ],
     "description": "The paper on domestication and post-Spanish conquest evolution of the llama and alpaca is out in Genome Biology.",
+    "more": false,
     "image": "/blog/posts/llama-alpaca-domestication/listing-thumb.jpg",
     "url": "/blog/posts/llama-alpaca-domestication/"
   },
@@ -96,6 +104,7 @@
       "news"
     ],
     "description": "David Castellano’s paper on the distribution of fitness effects in the great apes is chosen by Genetics for their yearly spotlight publication.",
+    "more": false,
     "image": "/blog/posts/genetics-spotlight/listing-thumb.jpg",
     "url": "/blog/posts/genetics-spotlight/"
   },
@@ -107,6 +116,7 @@
       "news"
     ],
     "description": "The group was awarded 2.5 million DDK from the Novo Nordisk Foundation. The sequencing of full genomes from thousands of humans allows us to revisit the gene-centric view of evolution popularized by Richard Dawkins in his 1976 book “The Selfish Gene”. The funded research will…",
+    "more": true,
     "image": "/blog/posts/novo-nordisk-funding/listing-thumb.jpg",
     "url": "/blog/posts/novo-nordisk-funding/"
   },
@@ -118,6 +128,7 @@
       "news"
     ],
     "description": "David Castallano’s paper on the distribution of fitness effects in the great apes is out in Genetics.",
+    "more": false,
     "image": "/blog/posts/great-ape-dfe/listing-thumb.jpg",
     "url": "/blog/posts/great-ape-dfe/"
   },
@@ -129,6 +140,7 @@
       "news"
     ],
     "description": "David Castallano’s paper on how mutation rate and selection are linked to shape diversity in humans and other homininae is out in Genome Biology and Evolution.",
+    "more": false,
     "image": null,
     "url": "/blog/posts/homininae-mutation-selection/"
   },
@@ -140,6 +152,7 @@
       "popular science"
     ],
     "description": "The evolution and diversification of life are nicely depicted by a tree – with the original first living organism at the root and the main branches splitting into still smaller branches and twigs that eventually lead to the living species at the leaves. But what about all the…",
+    "more": true,
     "image": "/blog/posts/elephant-mesh-of-life/listing-thumb.jpg",
     "url": "/blog/posts/elephant-mesh-of-life/"
   },
@@ -151,6 +164,7 @@
       "popular science"
     ],
     "description": "We know intuitively that individuals from small isolated populations are often more related with each than individuals in large populations are. Whereas closely related individuals have a shared relative in the recent past, distantly related individuals will have to look back…",
+    "more": true,
     "image": "/blog/posts/great-ape-sweeps/listing-thumb.jpg",
     "url": "/blog/posts/great-ape-sweeps/"
   },
@@ -162,6 +176,7 @@
       "news"
     ],
     "description": "Our paper in MBE shows how patterns of incomplete lineage sorting measures linked selection on evolutionary timescales. We show that a large portion of linked selection is due to selective sweeps and that the human-chimpanzee ancestor experienced a substantially higher frequency…",
+    "more": true,
     "image": "/blog/posts/primate-ancestral-sweeps/listing-thumb.jpg",
     "url": "/blog/posts/primate-ancestral-sweeps/"
   },
@@ -173,6 +188,7 @@
       "popular science"
     ],
     "description": "The genomes of the great apes have been sequenced with the Gorilla and Bonobo genomes completing the picture last year. This gave us valuable new information about the patterns of genetic differences between humans and the other great apes and a detailed picture of the ancestral…",
+    "more": true,
     "image": "/blog/posts/great-ape-diversity/listing-thumb.jpg",
     "url": "/blog/posts/great-ape-diversity/"
   },
@@ -184,6 +200,7 @@
       "popular science"
     ],
     "description": "Most people think that the chimpanzee alone is our closest relative, but in fact there is a second ape, the bonobo, that we are just as related to. Humans split from the other apes 5-6 million years ago, and only 1-2 million years ago, the ancestors of bonobos and chimpanzees…",
+    "more": true,
     "image": "/blog/posts/bonobo-genome/listing-thumb.jpg",
     "url": "/blog/posts/bonobo-genome/"
   },
@@ -195,6 +212,7 @@
       "popular science"
     ],
     "description": "The chimpanzee is our closest cousin in the tree of life. Humans and chimpanzees split into separate species about 5-6 million years ago. The gorilla is more remotely related to both humans and chimpanzees, separating about 8 million years ago. Today, the Gorilla genome is…",
+    "more": true,
     "image": "/blog/posts/gorilla-genome/listing-thumb.jpg",
     "url": "/blog/posts/gorilla-genome/"
   },
@@ -206,6 +224,7 @@
       "popular science"
     ],
     "description": "Was it humans or climate change that caused the extinctions of the iconic Ice Age mammals (megafauna) such as the woolly rhinoceros and woolly mammoth? For decades, scientists have debated the reasons behind these enigmatic Ice Age mass extinctions, which caused the loss of a…",
+    "more": true,
     "image": "/blog/posts/megafauna-extinctions/listing-thumb.jpg",
     "url": "/blog/posts/megafauna-extinctions/"
   }

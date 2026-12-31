@@ -10,6 +10,9 @@
 # Listing thumbnails are cropped from each post's `image:` (a file or an
 # http(s) URL) at render time. Optional post front matter, explained in
 # build_index.py:  thumbnail-focus: "50% 0%"   thumbnail-zoom: 1.5
+#
+# The listing adds "Read more" only when a post has more than its snippet
+# shows; `read-more: true` or `read-more: false` in a post overrides that.
 
 project:
   type: website

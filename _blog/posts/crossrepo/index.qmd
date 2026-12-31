@@ -1,5 +1,5 @@
 ---
-title: "Easy git-tracked data sharing across projects"
+title: "Crossrepo: Easy git-tracked data sharing across projects"
 author: "Kasper Munch"
 date: "2026-11-10"
 categories: [code, analysis]

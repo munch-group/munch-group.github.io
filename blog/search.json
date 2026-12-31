@@ -9,7 +9,7 @@
   {
     "objectID": "posts/sap-docker/index.html",
     "href": "posts/sap-docker/index.html",
-    "title": "SAP lives forever",
+    "title": "SAP lives forever - as Docker image",
     "section": "",
     "text": "The assignment of DNA from organic material to species or taxonomic groups is integral to a number of scientific disciplines. Metagenomics is an approach particularly suitable for viruses and bacterial species, which have a relatively small genome. The approach can be used to characterize environments according to their genetic fingerprint. Even without taking genomic approaches, however, DNA sequencing of selected markers from environmental samples may provide ecological information or identify relevant species such as human pathogens. A related field where unknown specimens are identified based on Cytochrome Oxidase I (COI) has become known as DNA Barcoding. SAP is a tool to answer the central question in these fields: what taxonomic group does an unknown organism represented by a DNA sequence belong to? SAP uses a Bayesian approach to calculate a probability distribution over all taxa represented in a sequence database. The probability of assignment to each taxon serves as a measure of confidence in the assignment. SAP is available as both a command line tool and a web service. Thanks to clever containerization technology that was not available when SAP was published, the SAP program is now available as a docker image for hassle-free installation on all platforms."
   },
@@ -72,14 +72,14 @@
   {
     "objectID": "posts/walls/index.html",
     "href": "posts/walls/index.html",
-    "title": "Working safely with Claude Code on a SLURM cluster",
+    "title": "Walls: Working safely with Claude Code on a SLURM cluster",
     "section": "",
     "text": "I made the walls tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current folder is writable, and it runs relays to allow read-only access to GitHub repos and to limit network access in general. Walls offers detailed configuration but ships with safe defaults for use by non-experts. Once installed, the one-time setup sets up your claude command to always run claude safely.\nWalls makes an effort to be as transparent as possible: The folder you started in has the same permissions as it has on the host, the folders in your PATH are mounted read-only unless they mask paths in the container, and nested, empty, read-only folders reconstruct the folder structure, so that pwd returns the right path inside the container.\nFor more information, see the walls documentation."
   },
   {
     "objectID": "posts/crossrepo/index.html",
     "href": "posts/crossrepo/index.html",
-    "title": "Easy git-tracked data sharing across projects",
+    "title": "Crossrepo: Easy git-tracked data sharing across projects",
     "section": "",
     "text": "crossrepo lets one project read result files produced by another, without submodules, without cloning, and without downloading anything by hand. A repository publishes by committing a crossrepo.yml in the results/ directory at its root, naming the files it wants others to see and saying what each one holds. Everything else in results/ stays private to that project. Repositories are read wherever they are: clones on this machine, clones on a server reached over ssh, and repositories on GitHub read over the API without being cloned at all. For more information, see the crossrepo documentation."
   },

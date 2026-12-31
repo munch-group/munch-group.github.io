@@ -14,6 +14,12 @@ posts alike and uses Quarto's own resolution of dates, authors and images:
   categories   <div class="quarto-category">
   description  `description:` from the front matter, else the first paragraph
   image        `image:` from the front matter (og:image), else the first image
+  more         whether the post has more than the listing shows, so that the
+               listing adds "Read more": true if the description was
+               shortened, if the body has text beyond it, more than one image,
+               or a code block, table, video or embedded frame. Setting
+               `read-more: true` or `read-more: false` in the front matter
+               overrides this; with false the description is never shortened.
 
 Draft posts (`draft: true`, which Quarto renders as an empty page) are left
 out. The redirect page Quarto writes to index.html when a site has no index
@@ -61,6 +67,9 @@ EXCERPT_CHARS = 280
 
 SOURCE_NAMES = ("index.qmd", "index.md", "index.ipynb")
 
+# Body elements that mean a post has more to see than the listing's snippet.
+RICH_TAGS = ("pre", "table", "iframe", "video", "audio", "embed", "object")
+
 # Listing thumbnails. The name must not start with "_": Jekyll skips such files.
 THUMB_NAME = "listing-thumb.jpg"
 THUMB_RATIO = 3 / 2                      # width / height
@@ -81,6 +90,9 @@ class PostParser(HTMLParser):
         self.first_paragraph = ""
         self.draft = False
         self.has_main = False
+        self.body_text = []       # all text of the post body
+        self.body_images = 0
+        self.body_rich = False    # code block, table, video, embedded frame
 
         self._stack = []          # open tags, to know where we are
         self._capture = None      # "title" | "category" | "paragraph"
@@ -115,7 +127,13 @@ class PostParser(HTMLParser):
             elif key:
                 self.meta.setdefault(key, a.get("content", ""))
             return
-        if tag in ("img", "br", "hr", "link", "input", "source", "col", "wbr"):
+        if self._in_body_text():
+            if tag == "img":
+                self.body_images += 1
+            elif tag in RICH_TAGS:
+                self.body_rich = True
+        if tag in ("img", "br", "hr", "link", "input", "source", "col", "wbr",
+                   "embed"):
             if (tag == "img" and self.first_image is None
                     and self._in_body_text() and a.get("src")):
                 self.first_image = a["src"]
@@ -158,6 +176,9 @@ class PostParser(HTMLParser):
     def handle_data(self, data):
         if self._capture:
             self._buffer.append(data)
+        if (self._in_body_text() and not self._inside("script")
+                and not self._inside("style")):
+            self.body_text.append(data)
 
 
 def excerpt(text, limit=EXCERPT_CHARS):
@@ -181,7 +202,19 @@ def image_url(parser, post_url):
     return posixpath.normpath(posixpath.join(post_url, src))
 
 
-def read_post(html_file):
+def compact(text):
+    return "".join(text.split())
+
+
+def has_more(parser, description):
+    """True if the post body holds more than the description shows."""
+    if parser.body_images > 1 or parser.body_rich:
+        return True
+    body = compact("".join(parser.body_text))
+    return bool(body) and body != compact(description)
+
+
+def read_post(html_file, meta):
     parser = PostParser()
     parser.feed(html_file.read_text(encoding="utf-8"))
     if parser.draft or not parser.has_main:   # drafts render as empty pages
@@ -189,12 +222,23 @@ def read_post(html_file):
     rel = html_file.parent.relative_to(PUBLISH_DIR).as_posix()
     url = f"{URL_PREFIX}{rel}/"
     description = parser.meta.get("description") or parser.first_paragraph
+    shown = excerpt(description)
+    more = shown != description or has_more(parser, description)
+    override = meta.get("read-more")
+    if isinstance(override, bool):
+        more = override
+    elif override is not None:
+        warn(html_file.parent.name, f"bad read-more {override!r} (must be "
+                                    "true or false); deciding automatically")
+    if not more:
+        shown = description       # nothing more to read: show all of it
     return {
         "title": parser.title or html_file.parent.name,
         "date": parser.meta.get("dcterms.date", ""),
         "author": ", ".join(a for a in parser.authors if a),
         "categories": parser.categories,
-        "description": excerpt(description),
+        "description": shown,
+        "more": more,
         "image": image_url(parser, url),
         "url": url,
     }
@@ -335,16 +379,11 @@ def set_preview_image(html_file, image_url, size):
     html_file.write_text(html, encoding="utf-8")
 
 
-def add_thumbnail(post, src_dir, html_file, base_url):
+def add_thumbnail(post, meta, src_dir, html_file, base_url):
     """Make the post's listing thumbnail and point post["image"] at it."""
     if not post["image"]:
         return
     name = src_dir.name
-    try:
-        meta = front_matter(src_dir)
-    except (OSError, ValueError, yaml.YAMLError) as e:
-        warn(name, f"could not read front matter ({e}); using defaults")
-        meta = {}
     try:
         fx, fy = parse_focus(meta.get("thumbnail-focus"))
     except ValueError:
@@ -402,9 +441,15 @@ def main():
         if not html_file.exists():
             print(f"build_index.py: skipping {src_dir.name} (not rendered)")
             continue
-        post = read_post(html_file)
+        try:
+            meta = front_matter(src_dir)
+        except (OSError, ValueError, yaml.YAMLError) as e:
+            warn(src_dir.name, f"could not read front matter ({e}); "
+                               "using defaults")
+            meta = {}
+        post = read_post(html_file, meta)
         if post is not None:
-            add_thumbnail(post, src_dir, html_file, base_url)
+            add_thumbnail(post, meta, src_dir, html_file, base_url)
             posts.append(post)
 
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)

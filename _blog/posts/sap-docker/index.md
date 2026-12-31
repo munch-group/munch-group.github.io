@@ -1,5 +1,5 @@
 ---
-title: "SAP lives forever"
+title: "SAP lives forever - as Docker image"
 author: "Kasper Munch"
 date: "2021-10-03"
 categories: [news]

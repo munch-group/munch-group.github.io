@@ -9,7 +9,7 @@
 <meta name="author" content="Kasper Munch">
 <meta name="dcterms.date" content="2026-12-10">
 
-<title>Working safely with Claude Code on a SLURM cluster – Munch Research Group</title>
+<title>Walls: Working safely with Claude Code on a SLURM cluster – Munch Research Group</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -63,7 +63,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="Working safely with Claude Code on a SLURM cluster – Munch Research Group">
+<meta property="og:title" content="Walls: Working safely with Claude Code on a SLURM cluster – Munch Research Group">
 <meta property="og:description" content="Blog of the Munch Research Group">
 <meta property="og:image" content="https://munch-group.org/blog/posts/walls/listing-thumb.jpg">
 <meta property="og:site_name" content="Munch Research Group">
@@ -114,7 +114,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Working safely with Claude Code on a SLURM cluster</h1>
+<h1 class="title">Walls: Working safely with Claude Code on a SLURM cluster</h1>
   <div class="quarto-categories">
     <div class="quarto-category">code</div>
   </div>
@@ -146,6 +146,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><img src="walls.png" class="float-end ms-4 mb-3 img-fluid" style="max-width: 40%;"></p>
 <p>I made the <strong>walls</strong> tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current folder is writable, and it runs relays to allow read-only access to GitHub repos and to limit network access in general. Walls offers detailed configuration but ships with safe defaults for use by non-experts. Once installed, the one-time setup sets up your claude command to always run claude safely.</p>
 <p>Walls makes an effort to be as transparent as possible: The folder you started in has the same permissions as it has on the host, the folders in your PATH are mounted read-only unless they mask paths in the container, and nested, empty, read-only folders reconstruct the folder structure, so that pwd returns the right path inside the container.</p>
 <p>For more information, see the <a href="https://munch-group.org/walls">walls documentation</a>.</p>

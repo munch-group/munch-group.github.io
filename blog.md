@@ -30,7 +30,7 @@ permalink: /blog/
 {% if post.image %}<a href="{{ post.url | relative_url }}" class="image right" style="border-bottom: none;"><img src="{{ post.image | relative_url }}" alt="" /></a>{% endif %}
 <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
 <p class="blog-meta">{% if post.date != "" %}{{ post.date | date: "%B %-d, %Y" }}{% endif %}{% if post.author != "" %} &middot; {{ post.author | escape }}{% endif %}{% if post.categories.size > 0 %} &middot; {% for category in post.categories %}<span class="blog-category">{{ category | escape }}</span>{% endfor %}{% endif %}</p>
-<p>{{ post.description | escape }} <a href="{{ post.url | relative_url }}">Read more&nbsp;&rarr;</a></p>
+<p>{{ post.description | escape }}{% if post.more %} <a href="{{ post.url | relative_url }}">Read more&nbsp;&rarr;</a>{% endif %}</p>
 </article>
 {% else %}
 <p>No posts yet.</p>
