@@ -1,0 +1,4 @@
+# Every post in this folder is a draft: published at posts/<name>/ (not
+# posts/drafts/<name>/) but left out of the listing. Move a post from here to
+# posts/ to list it; its URL stays the same. See _blog/build_index.py.
+draft: true

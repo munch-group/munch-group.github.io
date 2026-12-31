@@ -2,7 +2,6 @@
 title: "Mix yourself a baboon"
 author: "Kasper Munch"
 categories: [popular science]
-draft: true
 ---
 
 Just as when a new cocktail is invented by mixing old ingredients, evolution sometimes makes a brand new species by mixing old ones. One such remarkable example is the Kinda baboon that inhabits large parts of Angola, Zimbabwe, and Dem. rep. Congo. Two ancestral baboon species had followed separate evolutionary paths for about one and a half million years until they met only 150 thousand years ago and fused to create the Kinda baboon. This surprising finding is part of a study that we just published in Science Advances as part of a large international collaboration with important contributions from the Mailund and Schierup labs at BiRC.

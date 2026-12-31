@@ -21,9 +21,20 @@ posts alike and uses Quarto's own resolution of dates, authors and images:
                `read-more: true` or `read-more: false` in the front matter
                overrides this; with false the description is never shortened.
 
-Draft posts (`draft: true`, which Quarto renders as an empty page) are left
-out. The redirect page Quarto writes to index.html when a site has no index
-page is not published, so that the Jekyll listing page (blog.md, permalink
+Draft posts are left out: every post in posts/drafts/ (posts/drafts/
+_metadata.yml gives them `draft: true`), and any other post with `draft: true`.
+With `draft-mode: unlinked` in _quarto.yml Quarto renders them in full, so they
+can be viewed at their URL; this script then adds
+<meta name="robots" content="noindex"> to them so that search engines do not
+index them. A post in posts/drafts/<name>/ is published at posts/<name>/, the
+URL it keeps when moved to posts/<name>/, so moving a post out of the drafts
+folder only adds it to the listing. Two posts of the same name in posts/ and
+posts/drafts/ stop the render. Link to other posts with project-root paths
+such as [walls](/posts/walls/index.qmd): they resolve from either folder,
+whereas ../walls/index.qmd does not resolve from the drafts folder.
+
+The redirect page Quarto writes to index.html when a site has no index page
+is not published, so that the Jekyll listing page (blog.md, permalink
 /blog/) is what is served at /blog/.
 
 3. Makes each post's listing thumbnail: a 3:2 JPEG, at most 640 px wide,
@@ -66,6 +77,9 @@ DATA_FILE = SITE_ROOT / "_data" / "blog_posts.json"
 EXCERPT_CHARS = 280
 
 SOURCE_NAMES = ("index.qmd", "index.md", "index.ipynb")
+
+# posts/drafts/<name>/ holds draft posts; they are published at posts/<name>/.
+DRAFTS = "drafts"
 
 # Body elements that mean a post has more to see than the listing's snippet.
 RICH_TAGS = ("pre", "table", "iframe", "video", "audio", "embed", "object")
@@ -214,10 +228,28 @@ def has_more(parser, description):
     return bool(body) and body != compact(description)
 
 
+NOINDEX = '<meta name="robots" content="noindex">'
+
+
+def mark_noindex(html_file):
+    """Ask search engines not to index a (draft) page."""
+    html = html_file.read_text(encoding="utf-8")
+    if NOINDEX in html:
+        return
+    html, n = re.subn(r"<head[^>]*>", lambda m: m.group(0) + "\n" + NOINDEX,
+                      html, count=1)
+    if n:
+        html_file.write_text(html, encoding="utf-8")
+
+
 def read_post(html_file, meta):
     parser = PostParser()
     parser.feed(html_file.read_text(encoding="utf-8"))
-    if parser.draft or not parser.has_main:   # drafts render as empty pages
+    if parser.draft:
+        if parser.has_main:       # rendered in full (draft-mode: unlinked)
+            mark_noindex(html_file)
+        return None
+    if not parser.has_main:
         return None
     rel = html_file.parent.relative_to(PUBLISH_DIR).as_posix()
     url = f"{URL_PREFIX}{rel}/"
@@ -411,6 +443,97 @@ def is_redirect(path):
             and 'http-equiv="refresh"' in path.read_text(encoding="utf-8"))
 
 
+# -- the drafts folder ------------------------------------------------------
+#
+# Quarto publishes posts/drafts/<name>/ at posts/drafts/<name>/. After copying
+# the output, the pages are moved to posts/<name>/, where the post will also be
+# once it leaves the drafts folder, and their relative links are rewritten for
+# the new place. Links in other pages that point into posts/drafts/<name>/ are
+# rewritten to posts/<name>/ as well.
+
+LINK_ATTR = re.compile(r'(\s(?:href|src|poster)=")([^"]*)(")')
+
+
+def post_dirs(folder):
+    """Post folders (holding an index source file) directly in `folder`."""
+    if not folder.is_dir():
+        return []
+    return [d for d in sorted(folder.iterdir())
+            if d.is_dir() and not d.name.startswith(("_", "."))
+            and any((d / n).exists() for n in SOURCE_NAMES)]
+
+
+def check_drafts():
+    """Stop before publishing if the drafts folder would clash with posts."""
+    posts = HERE / "posts"
+    if any((posts / DRAFTS / n).exists() for n in SOURCE_NAMES):
+        raise SystemExit(f"build_index.py: posts/{DRAFTS}/ holds the draft "
+                         "posts and cannot itself be a post.")
+    published = {d.name for d in post_dirs(posts)}
+    clashes = [d.name for d in post_dirs(posts / DRAFTS) if d.name in published]
+    if clashes:
+        raise SystemExit(
+            "build_index.py: these posts are both in posts/ and in "
+            f"posts/{DRAFTS}/, which would publish them at the same URL: "
+            + ", ".join(clashes) + ". Remove one of each pair.")
+
+
+def undraft_path(path):
+    """Map posts/drafts/<name>/... to posts/<name>/... (site-relative).
+
+    Every name is mapped, draft or not: nothing else is published under
+    posts/drafts/, and a draft's old-style link ../walls/ means posts/walls/.
+    """
+    parts = path.split("/")
+    if len(parts) >= 3 and parts[0] == "posts" and parts[1] == DRAFTS:
+        return "/".join(["posts"] + parts[2:])
+    return path
+
+
+def relink(url, old_dir, new_dir):
+    """A relative URL of a page moved from old_dir to new_dir, rewritten."""
+    if (not url or url.startswith(("#", "?", "/")) or urlparse(url).scheme):
+        return url
+    path, tail = re.match(r"([^?#]*)(.*)", url, re.S).groups()
+    if not path:
+        return url
+    target = posixpath.normpath(posixpath.join(old_dir, path))
+    moved = undraft_path(target)
+    if old_dir == new_dir and moved == target:
+        return url                        # nothing about this link changes
+    new_path = posixpath.relpath(moved, new_dir)
+    if path.endswith("/") and not new_path.endswith("/"):
+        new_path += "/"
+    return new_path + tail
+
+
+def relocate_drafts():
+    """Move published drafts from posts/drafts/<name>/ to posts/<name>/."""
+    drafts_out = PUBLISH_DIR / "posts" / DRAFTS
+    names = {d.name for d in post_dirs(HERE / "posts" / DRAFTS)}
+    if not names or not drafts_out.is_dir():
+        return
+    for page in PUBLISH_DIR.rglob("*.html"):
+        old_dir = page.parent.relative_to(PUBLISH_DIR).as_posix()
+        new_dir = undraft_path(old_dir)
+        html = page.read_text(encoding="utf-8")
+        new = LINK_ATTR.sub(lambda m: m.group(1) + relink(
+            m.group(2), old_dir, new_dir) + m.group(3), html)
+        for name in names:                 # absolute URLs (e.g. og:image)
+            new = new.replace(f"{URL_PREFIX}posts/{DRAFTS}/{name}/",
+                              f"{URL_PREFIX}posts/{name}/")
+        if new != html:
+            page.write_text(new, encoding="utf-8")
+    for name in names:
+        src = drafts_out / name
+        if src.is_dir():
+            src.rename(PUBLISH_DIR / "posts" / name)
+    try:
+        drafts_out.rmdir()                 # only if nothing else is left
+    except OSError:
+        pass
+
+
 def publish():
     """Replace ../blog/ with a copy of _site/ (minus Quarto's redirect page)."""
     if not QUARTO_OUT.is_dir():
@@ -425,18 +548,16 @@ def publish():
     shutil.copytree(QUARTO_OUT, PUBLISH_DIR,
                     ignore=lambda d, names: [n for n in names
                                              if is_redirect(Path(d) / n)])
+    relocate_drafts()
 
 
 def main():
+    check_drafts()
     publish()
 
     base_url = site_url()
     posts = []
-    for src_dir in sorted((HERE / "posts").iterdir()):
-        if not src_dir.is_dir() or src_dir.name.startswith(("_", ".")):
-            continue
-        if not any((src_dir / n).exists() for n in SOURCE_NAMES):
-            continue
+    for src_dir in post_dirs(HERE / "posts"):
         html_file = PUBLISH_DIR / "posts" / src_dir.name / "index.html"
         if not html_file.exists():
             print(f"build_index.py: skipping {src_dir.name} (not rendered)")
@@ -451,6 +572,12 @@ def main():
         if post is not None:
             add_thumbnail(post, meta, src_dir, html_file, base_url)
             posts.append(post)
+
+    # Posts in the drafts folder are never listed, whatever their metadata.
+    for src_dir in post_dirs(HERE / "posts" / DRAFTS):
+        html_file = PUBLISH_DIR / "posts" / src_dir.name / "index.html"
+        if html_file.exists():
+            mark_noindex(html_file)
 
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
 

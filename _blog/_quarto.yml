@@ -22,12 +22,23 @@ project:
     - "posts/*/index.qmd"
     - "posts/*/index.md"
     - "posts/*/index.ipynb"
+    # Draft posts: listed nowhere, but published at posts/<name>/ like the
+    # rest, so moving one from posts/drafts/ to posts/ only lists it.
+    - "posts/drafts/*/index.qmd"
+    - "posts/drafts/*/index.md"
+    - "posts/drafts/*/index.ipynb"
   post-render: build_index.py
 
 website:
   title: "Munch Research Group"
   description: "Blog of the Munch Research Group"
   site-url: https://munch-group.org/blog/
+  # Drafts (posts in posts/drafts/, or with `draft: true`) are rendered and
+  # published in full at posts/<name>/, so they can be
+  # viewed at their URL, but are left out of the listing, sitemap and search.
+  # build_index.py also marks them noindex. Unlisted is not private: anyone
+  # with the URL can read a draft. Use "gone" to publish only an empty page.
+  draft-mode: unlinked
   open-graph: true
   search: false
   navbar:
