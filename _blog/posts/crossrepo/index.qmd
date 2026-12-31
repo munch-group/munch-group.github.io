@@ -6,4 +6,6 @@ categories: [code, analysis]
 image: "crossrepo.png"
 ---
 
+![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+
 **crossrepo** lets one project read result files produced by another, without submodules, without cloning, and without downloading anything by hand. A repository publishes by committing a `crossrepo.yml` in the `results/` directory at its root, naming the files it wants others to see and saying what each one holds. Everything else in `results/` stays private to that project. Repositories are read wherever they are: clones on this machine, clones on a server reached over ssh, and repositories on GitHub read over the API without being cloned at all. For more information, see the [crossrepo documentation](https://munch-group.org/crossrepo).

@@ -6,7 +6,7 @@ categories: [code]
 image: "wall.png"
 ---
 
-![](walls.png){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+![](wall.png){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
 
 I made the **walls** tool for use on our GenomeDK SLURM cluster to “wall off” the current folder from the remaining file system so Claude Code (or any other command) cannot write to files in other folders. It does this by launching an Apptainer container where only the current folder is writable, and it runs relays to allow read-only access to GitHub repos and to limit network access in general. Walls offers detailed configuration but ships with safe defaults for use by non-experts. Once installed, the one-time setup sets up your claude command to always run claude safely. 
 

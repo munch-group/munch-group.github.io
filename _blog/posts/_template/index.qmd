@@ -1,0 +1,12 @@
+---
+title: "Title of the post"
+author: "Kasper Munch"
+date: "20XX-XX-XX"
+categories: [code, analysis]
+image: "image.jpg"
+draft: true
+---
+
+![]({{< meta image >}}){.float-end .ms-4 .mb-3 style="max-width: 40%;"}
+
+{{< lipsum 1 >}}
